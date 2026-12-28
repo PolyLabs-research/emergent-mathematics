@@ -1,0 +1,65 @@
+# Emergent Mathematics
+
+**What can we recover when all we know is which objects passed which tests?**
+
+A and E never appear together in any of twelve recorded tests. The other answers still tell us that they share a line. This repository gives four interactive experiments from the PolyLabs Research [Golden Spectrum studies](https://github.com/tripptytrip/golden-spectrum/tree/v0.25.0), along with small, reproducible checks.
+
+[**Run all four experiments**](https://polylabs-research.net/emergent-mathematics) · [Offline HTML](https://github.com/PolyLabs-research/emergent-mathematics/releases/download/v0.1.0/explore.html) · [Two-page illustrated summary](summary.pdf) · [Verify the examples](#verify-the-examples)
+
+## 1. Reconstruct a missing line
+
+[![A table of twelve observations next to a diagram of the completed plane. Gold diamonds recover the missing point M and the missing line A E I K.](figures/missing-line.png)](https://polylabs-research.net/emergent-mathematics#experiment)
+
+Select **Count**. Every point in this projective plane belongs to four lines. A, E, I and K each appear three times. Those four points must share the missing line. Tests 1, 2, 9 and 10 also have a gap. Each takes the missing point M.
+
+Select **Rebuild** and step through the thirteen lines. Pale connections join pairs that share a test. Filled markers identify the selected group. The circular layout is a way to display membership. Distances and angles carry no information.
+
+## 2. Remove a clue
+
+[![Hiding B on test 3 leaves twelve planes and six possible lines for that test.](figures/twenty-clues.png)](https://polylabs-research.net/emergent-mathematics#clues)
+
+Out of the 144 visible answers, twenty carefully chosen successes determine the whole plane. Hide **B on test 7** and two planes fit. Hide **B on test 3** instead and twelve fit. Try any of the twenty removals to see the possible lines and their frequencies.
+
+The twenty clues were chosen after seeing the table. To guarantee recovery with questions fixed in advance takes 96 answers. The optimal unrestricted adaptive cost is still open between 30 and 54.
+
+## 3. Measure a recurrence
+
+[![Keeping the successes of rows 3 and 2 shrinks ABCD to AB to B. Two strict cuts give effective order four.](figures/dimension.png)](https://polylabs-research.net/emergent-mathematics#dimension)
+
+Pick row 2 first, then restart and try row 3 followed by row 2. For the complete finite-field recurrence tables in GS73, the longest chain of strict cuts plus two gives the effective order. This rule matched all 20,596 census tables. Partial observations can leave the order ambiguous forever.
+
+## 4. Make addition from three choices
+
+[![Two passes of the same rule give 2 plus 2 equals 1 modulo 3.](figures/addition.png)](https://polylabs-research.net/emergent-mathematics#addition)
+
+When the choices agree, keep their value. Otherwise take the third one. Apply the rule again with zero and the result is addition modulo three. Any triple supports this operation. The study's finding was that across 512 triples, repeated combinations of the 26 starting patterns generated just 3¹⁰ = 59,049 of the 3⁵¹² possible patterns.
+
+## Verify the examples
+
+Use Python 3.10 or later with its standard library. Both commands work offline.
+
+```sh
+python3 check.py
+python3 build.py
+```
+
+Open the resulting `explore.html` in a browser. The experiments run locally. The links to papers and the live site require an internet connection.
+
+- [check.py](check.py) derives the missing line and point from the binary grid, checks every pair and intersection, searches all compatible planes for each clue removal, maximises the cut chain in the four-column example and checks all nine sums.
+- [examples.json](examples.json) contains the two public samples, the twenty clues and the expected omission counts. The search uses only the clues when constructing solutions. It checks the result against the reconstructed plane afterwards.
+- [build.py](build.py) runs those checks before embedding their results into the page. The interactive source lives in [page.html](page.html), [lab.css](lab.css) and [lab.js](lab.js). The website uses the same sources.
+- [browser.cjs](browser.cjs) is an optional interface check. With Node.js, Playwright and its Chromium browser available, run `node browser.cjs` after building. Pass a URL as the first argument to test a deployed page.
+
+## Evidence and scope
+
+The small checker covers the examples above. The larger census, the computer-assisted exclusion of all nineteen-answer certificates and the original proofs are in the linked AI-assisted working papers. Independent review remains open.
+
+| Study | Published record and input |
+|---|---|
+| [GS54](https://github.com/tripptytrip/golden-spectrum/blob/v0.25.0/gs54/README.md) and [GS55](https://github.com/tripptytrip/golden-spectrum/blob/v0.25.0/gs55/README.md) | Anonymous triples, combination rule, measured overlaps and catalogue witnesses |
+| [GS73](https://github.com/tripptytrip/golden-spectrum/blob/v0.25.0/gs73/README.md) | [Erased tables](https://github.com/tripptytrip/golden-spectrum/blob/v0.25.0/gs73/data/bits.txt), record 2,201. Each zero denotes a success. |
+| [GS74](https://github.com/tripptytrip/golden-spectrum/blob/v0.25.0/gs74/README.md) | [First grid](https://github.com/tripptytrip/golden-spectrum/blob/v0.25.0/gs74/data/grids.txt). Remove the all-success row and column, then transpose to put tests on rows. |
+| [GS75](https://github.com/tripptytrip/golden-spectrum/blob/v0.25.0/gs75/README.md) | [Twenty successes and single omissions](https://github.com/tripptytrip/golden-spectrum/blob/v0.25.0/gs75/data/drops.json). Solutions distinguish point labels and ignore permutations of unused test names. |
+| [GS77](https://github.com/tripptytrip/golden-spectrum/blob/v0.25.0/gs77/README.md) | Two archives with identical pairwise counts require different first questions. |
+
+The programme asks what a specified observation process preserves. Its conclusions rely on the assumptions in each study. Even in the examples here, a change to the observation process can hide both dimension and arithmetic.
