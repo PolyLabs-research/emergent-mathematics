@@ -28,7 +28,7 @@ The first two experiments show how a pattern of dots can determine a whole geome
 
 [**Run all four experiments**](https://polylabs-research.net/emergent-mathematics) · [Offline HTML](https://github.com/PolyLabs-research/emergent-mathematics/releases/download/v0.1.1/explore.html) · [Two-page illustrated summary](summary.pdf) · [Verify the examples](#verify-the-examples)
 
-**New companion experiment** · [Can you repair a wrong answer when another is missing?](#5-repair-a-damaged-record)
+[**Try the fifth experiment**](https://polylabs-research.net/emergent-mathematics#repair) · [Repair a damaged record](#5-repair-a-damaged-record) · [Follow the Lean proofs](#which-steps-does-lean-check)
 
 ## 1. Reconstruct a missing line
 
@@ -71,6 +71,19 @@ Now open the [repair experiment](https://github.com/tripptytrip/golden-spectrum/
 In this catalogue the 18-answer records for different pairs disagree in at least four places. A blank can hide one difference. A wrong answer can hide another. That still leaves at least two disagreements with every rival, while the original record has just one. With two wrong answers and no blank, the decoder can detect damage but cannot always tell which original record to choose.
 
 This companion runs separately from the four experiments above. Download the HTML files and open them in a browser. The [GS14–17 study guide](https://github.com/tripptytrip/golden-spectrum/tree/v0.26.0#the-original-prime-tests) includes the proof, the [geometry diagrams](https://github.com/tripptytrip/golden-spectrum/releases/download/v0.26.0/geometry-match.html) and [instructions for replaying the checks](https://github.com/tripptytrip/golden-spectrum/blob/v0.26.0/VERIFICATION.md#prime-tests-and-reflection-pairs).
+
+## Which steps does Lean check?
+
+The [Golden Spectrum proof guide](https://github.com/tripptytrip/golden-spectrum/blob/v0.27.0/LEAN.md) explains how to run the Lean files and check their assumptions. Start with the question that interests you.
+
+| Question | What the source checks |
+| --- | --- |
+| How do the coordinates follow from incidences? | [GS74](https://github.com/tripptytrip/golden-spectrum/blob/v0.27.0/gs74/lean/Incidence.lean) checks four local implications used in reconstructing coordinates. |
+| How many clues are needed? | [GS75](https://github.com/tripptytrip/golden-spectrum/blob/v0.27.0/gs75/lean/Minimum.lean) checks line counts and arithmetic bounds. The enumeration uses a separate computation. |
+| What does the staircase of answers imply? | [GS73](https://github.com/tripptytrip/golden-spectrum/blob/v0.27.0/gs73/lean/Staircase.lean) shows why the triangular pattern gives a lower bound on dimension. |
+| How much damage can the record tolerate? | [GS16](https://github.com/tripptytrip/golden-spectrum/blob/v0.27.0/gs16/lean/Bounds.lean) checks counting steps. The paper and catalogue checks supply the other parts of the argument. |
+
+The small examples in this repository use the Python checks below. The Lean sources cover specific mathematical results in the related studies.
 
 ## Verify the examples
 
