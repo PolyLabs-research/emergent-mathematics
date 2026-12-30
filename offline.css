@@ -29,9 +29,9 @@ a,.ok { color: var(--cell); text-underline-offset: .18em; }
 table { border-collapse: collapse; text-align: left; }
 td,th { border-bottom: 1px solid var(--line); padding: 12px; vertical-align: top; }
 @media (max-width: 660px) {
-  table,tbody,td,tr { display: block; }
-  thead { position: absolute; clip-path: inset(50%); width: 1px; overflow: hidden; }
-  td { border: 0; padding: 0 0 5px; }
-  tr { border-bottom: 1px solid var(--line); padding: 12px 0; }
-  td:nth-child(2) { font-weight: 600; }
+  .stack, .stack tbody, .stack td, .stack tr { display: block; }
+  .stack thead { position: absolute; clip-path: inset(50%); width: 1px; overflow: hidden; }
+  .stack td { border: 0; padding: 0 0 5px; }
+  .stack tr { border-bottom: 1px solid var(--line); padding: 12px 0; }
+  .stack td:nth-child(2) { font-weight: 600; }
 }

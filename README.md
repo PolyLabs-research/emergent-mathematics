@@ -1,12 +1,36 @@
 # Emergent Mathematics
 
-**What can we recover when all we know is which objects passed which tests?**
+**If we erase the numbers and keep only the relationships, how much mathematics can we recover?**
 
-A and E never appear together in any of twelve recorded tests. The other answers still tell us that they share a line. This repository gives four interactive experiments from the PolyLabs Research [Golden Spectrum studies](https://github.com/tripptytrip/golden-spectrum/tree/v0.25.0), along with small, reproducible checks.
+Suppose I tell you that every pair in a group of three numbers shares a prime factor. Does one prime have to divide all three?
 
-[**Run all four experiments**](https://polylabs-research.net/emergent-mathematics) · [Offline HTML](https://github.com/PolyLabs-research/emergent-mathematics/releases/download/v0.1.0/explore.html) · [Two-page illustrated summary](summary.pdf) · [Verify the examples](#verify-the-examples)
+Try **6, 10 and 12**. All three are even, so 2 divides them all. Now swap **12** for **15**. Each pair still shares a prime factor. For 6 and 10 it’s 2, for 6 and 15 it’s 3, and for 10 and 15 it’s 5. But no prime divides all three.
+
+Ask each pair “Do you share a prime factor?” and both groups give the same answers. *Yes, yes, yes.*
+
+What if we keep track of *which* prime divides *which* number? Each dot below means the prime on the left divides the number above it.
+
+| Prime | 6 | 10 | 12 | Prime | 6 | 10 | 15 |
+|:-----:|:-:|:--:|:--:|:-----:|:-:|:--:|:--:|
+| **2** | ● | ● | ● | **2** | ● | ● |   |
+| **3** | ● |   | ● | **3** | ● |   | ● |
+| **5** |   | ● |   | **5** |   | ● | ● |
+
+Imagine erasing every label. Each group still has six dots. Only the first has three dots in a single row. We can tell that one prime divides all three numbers even though we no longer know which prime it is.
+
+## From prime factors to geometry
+
+In the PolyLabs Research [Golden Spectrum studies](https://github.com/tripptytrip/golden-spectrum/tree/v0.25.0), we tried this with sequences of numbers. In one study, each mark meant that a prime divided at least one term of a sequence. In another, it meant that a prediction about where a zero would appear came true.
+
+Once the labels are gone, **what has to be true in every system that follows the rules of the experiment and gives the same answers?**
+
+The first two experiments show how a pattern of dots can determine a whole geometry. The third asks how many previous terms we need to generate the next term of a sequence. The fourth shows how to build addition from a rule for choosing among three objects.
+
+[**Run all four experiments**](https://polylabs-research.net/emergent-mathematics) · [Offline HTML](https://github.com/PolyLabs-research/emergent-mathematics/releases/download/v0.1.1/explore.html) · [Two-page illustrated summary](summary.pdf) · [Verify the examples](#verify-the-examples)
 
 ## 1. Reconstruct a missing line
+
+Each row of this table represents a line. A mark means the point at the top of that column lies on the line. One row and one column are missing. Can you work out which four points lie on the missing line?
 
 [![A table of twelve observations next to a diagram of the completed plane. Gold diamonds recover the missing point M and the missing line A E I K.](figures/missing-line.png)](https://polylabs-research.net/emergent-mathematics#experiment)
 

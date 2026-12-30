@@ -21,6 +21,21 @@ async function test(browser, width, theme) {
   assert.deepEqual(errors, []);
   const click = selector => page.locator(selector).click({ timeout: 3000 });
   const text = id => page.locator("#em-" + id).textContent();
+  const grids = page.locator(".em-grids table");
+  assert.equal(await grids.count(), 2);
+  for (const [index, numbers] of [[0, [6, 10, 12]], [1, [6, 10, 15]]]) {
+    const grid = grids.nth(index);
+    assert.deepEqual(await grid.locator("thead th").allTextContents(), ["", ...numbers.map(String)]);
+    assert.deepEqual(await grid.locator("tbody th").allTextContents(), ["2", "3", "5"]);
+    assert.deepEqual(await grid.locator("td").allTextContents(),
+      [2, 3, 5].flatMap(p => numbers.map(n => n % p === 0 ? "●" : "")));
+  }
+  const hideNumbers = page.getByRole("checkbox", { name: "Hide the numbers" });
+  await hideNumbers.check();
+  assert.equal(await grids.locator("th:visible").count(), 0);
+  assert.equal(await grids.locator("td:visible").count(), 18);
+  await hideNumbers.uncheck();
+  assert.equal(await grids.locator("th:visible").count(), 14);
   assert.equal(await page.locator(".em-interactive:visible").count(), 4);
   assert.equal(await page.locator("#em-grid .em-hit").count(), 44);
   assert.equal(await page.locator("#em-grid .em-found").count(), 0);
