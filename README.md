@@ -28,6 +28,8 @@ The first two experiments show how a pattern of dots can determine a whole geome
 
 [**Run all four experiments**](https://polylabs-research.net/emergent-mathematics) · [Offline HTML](https://github.com/PolyLabs-research/emergent-mathematics/releases/download/v0.1.1/explore.html) · [Two-page illustrated summary](summary.pdf) · [Verify the examples](#verify-the-examples)
 
+**New companion experiment** · [Can you repair a wrong answer when another is missing?](#5-repair-a-damaged-record)
+
 ## 1. Reconstruct a missing line
 
 Each row of this table represents a line. A mark means the point at the top of that column lies on the line. One row and one column are missing. Can you work out which four points lie on the missing line?
@@ -58,6 +60,18 @@ Pick row 2 first, then restart and try row 3 followed by row 2. For the complete
 
 When the choices agree, keep their value. Otherwise take the third one. Apply the rule again with zero and the result is addition modulo three. Any triple supports this operation. The study's finding was that across 512 triples, repeated combinations of the 26 starting patterns generated just 3¹⁰ = 59,049 of the 3⁵¹² possible patterns.
 
+## 5. Repair a damaged record
+
+Imagine that someone picks a sequence and hides every term. You can name a prime and ask whether it divides any term. How many answers would you trust if you knew one was wrong?
+
+Start with the [offline decoder](https://github.com/tripptytrip/golden-spectrum/releases/download/v0.26.0/decoder.html). Choose pair **1,002** and switch between its two reflected sequences. The numbers change, but every answer stays the same. Eleven carefully chosen questions identify the pair among 1,536 possibilities. They cannot distinguish the two sequences within it.
+
+Now open the [repair experiment](https://github.com/tripptytrip/golden-spectrum/releases/download/v0.26.0/repair.html). Choose **18 primes · mixed damage**, then **Flip + erase**. The decoder can find the original pair even though one answer is wrong and another is blank. Try **Flip two** with the same panel. Why does the decoder stop?
+
+In this catalogue the 18-answer records for different pairs disagree in at least four places. A blank can hide one difference. A wrong answer can hide another. That still leaves at least two disagreements with every rival, while the original record has just one. With two wrong answers and no blank, the decoder can detect damage but cannot always tell which original record to choose.
+
+This companion runs separately from the four experiments above. Download the HTML files and open them in a browser. The [GS14–17 study guide](https://github.com/tripptytrip/golden-spectrum/tree/v0.26.0#the-original-prime-tests) includes the proof, the [geometry diagrams](https://github.com/tripptytrip/golden-spectrum/releases/download/v0.26.0/geometry-match.html) and [instructions for replaying the checks](https://github.com/tripptytrip/golden-spectrum/blob/v0.26.0/VERIFICATION.md#prime-tests-and-reflection-pairs).
+
 ## Verify the examples
 
 Use Python 3.10 or later with its standard library. Both commands work offline.
@@ -76,7 +90,7 @@ Open the resulting `explore.html` in a browser. The experiments run locally. The
 
 ## Evidence and scope
 
-The small checker covers the examples above. The larger census, the computer-assisted exclusion of all nineteen-answer certificates and the original proofs are in the linked AI-assisted working papers. Independent review remains open.
+The small checker covers the first four experiments. Golden Spectrum supplies the companion checker. The larger census, the computer-assisted exclusion of all nineteen-answer certificates and the original proofs are in the linked AI-assisted working papers. Independent review remains open.
 
 | Study | Published record and input |
 |---|---|
